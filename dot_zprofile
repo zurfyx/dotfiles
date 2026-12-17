@@ -30,7 +30,6 @@ fi
 # The brew entries are left unquoted on purpose: without Homebrew they expand
 # to nothing and drop out, instead of becoming "" (the current directory).
 path=(
-  ${HOMEBREW_PREFIX:+$HOMEBREW_PREFIX/opt/node@24/bin}
   "$HOME/bin"
   "$HOME/.local/bin"
   "$HOME/.yarn/bin"
