@@ -16,7 +16,7 @@ useDefault = true
 [[rules]]
 id = "employer-vocabulary"
 description = "Internal tool and domain names that identify an employer"
-regex = '''(?i)\b(?:fbsource|agentbox|quicklog|devvm|devserver|sandcastle|phabricator|fburl|meta\.com|facebook\.com|fb\.com)\b'''
+regex = '''(?i)\b(?:fbsource|agentbox|quicklog|devvm|devserver|sandcastle|phabricator|fburl|meta\.com|(?:the)?facebook\.com|(?:internal)?fb\.com|workplace\.com)\b'''
 
 [[rules]]
 id = "tailnet-or-internal-host"
