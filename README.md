@@ -69,7 +69,7 @@ No file here uses `private_`: the `umask` in `.chezmoi.toml.tmpl` makes everythi
 
 ## What's parameterized and why
 
-Almost nothing. `chezmoi init` asks no questions, and the repo has three templates: `.chezmoi.toml.tmpl`, which points chezmoi at this directory and sets its umask; `dot_claude/modify_settings.json`, which sets a handful of keys in a file the application itself owns; and `dot_codex/modify_config.toml`, which does the same for the Codex model preference and subagent concurrency. Names, aliases, paths, font sizes, my email — all literal values sitting in the files where you can read them.
+Almost nothing. `chezmoi init` asks no questions, and the repo has four templates: `.chezmoi.toml.tmpl`, which points chezmoi at this directory and sets its umask; `.chezmoiscripts/run_onchange_before_20-packages.sh.tmpl`, which hashes the Brewfile so that a change to it runs `brew bundle` again; `dot_claude/modify_settings.json`, which sets a handful of keys in a file the application itself owns; and `dot_codex/modify_config.toml`, which does the same for the Codex model preference and subagent concurrency. Names, aliases, paths, font sizes, my email — all literal values sitting in the files where you can read them.
 
 A value leaves a tracked file for exactly two reasons:
 
@@ -91,7 +91,7 @@ Both are untracked and machine-local; private and work-specific config lives the
 - Commit identity is checked against a short allowed list, so a stray work account cannot author here.
 - [`tests/chezmoi.sh`](tests/chezmoi.sh) applies the repo to a made-up home already in use, and checks that only the managed keys change and that private folders stay private.
 - [`tests/statusline.sh`](tests/statusline.sh) runs the statusline against synthetic transcripts in CI, on Linux and on macOS's bash 3.2.
-- The repo contains no secrets, no hostnames, no identity.
+- The repo contains no secrets and no hostnames. The only identity in it is my own name and email, which every commit shows anyway.
 
 ## License
 
