@@ -6,3 +6,4 @@ LICENSE
 .github
 Brewfile
 tests
+AGENTS.md
