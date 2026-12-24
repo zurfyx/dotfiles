@@ -3,16 +3,27 @@
 {{- /*   model                                     shared model preference            */ -}}
 {{- /*   agents.max_concurrent_threads_per_session subagents that may run at once     */ -}}
 {{- /*     (Codex defaults to 3; the ultracode skill runs its fleet in waves of this size) */ -}}
-{{- $config := .chezmoi.stdin -}}
-{{- $config = regexReplaceAll `(?m)^max_concurrent_threads_per_session[ \t]*=.*\n?` $config "" -}}
-{{- if regexMatch `(?m)^\[agents\][ \t]*$` $config -}}
-{{- $config = regexReplaceAll `(?m)^\[agents\][ \t]*$` $config "[agents]\nmax_concurrent_threads_per_session = 11" -}}
+{{- /* A TOML key belongs to the table header above it, so each key is edited only in its own */ -}}
+{{- /* part of the file: a profile or another table may hold a key of the same name. */ -}}
+{{- $config := printf "%s\n" (trimSuffix "\n" .chezmoi.stdin) -}}
+{{- /* $lines matches up to the next header. A [ that starts a line inside a multi-line */ -}}
+{{- /* string, or a nested array ending in a comma, is not one. */ -}}
+{{- $lines := `(?:(?:[^\[\n](?:"""(?s:.*?)"""|'''(?s:.*?)'''|.)*)?\n|\[[^#\n]*,[ \t]*\n)*` -}}
+{{- $top := regexFind (print `\A` $lines) $config -}}
+{{- $tables := trimPrefix $top $config -}}
+{{- $model := `model = "gpt-5.6-sol[1m]"` -}}
+{{- if regexMatch `(?m)^model[ \t]*=` $top -}}
+{{- $top = regexReplaceAll `(?m)^model[ \t]*=.*$` $top $model -}}
 {{- else -}}
-{{- $config = printf "%s\n[agents]\nmax_concurrent_threads_per_session = 11\n" (trimSuffix "\n" $config) -}}
+{{- $top = printf "%s\n%s" $model $top -}}
 {{- end -}}
-{{- if regexMatch `(?m)^model[ \t]*=` $config -}}
-{{ regexReplaceAll `(?m)^model[ \t]*=.*$` $config `model = "gpt-5.6-sol[1m]"` }}
+{{- $max := "max_concurrent_threads_per_session = 11\n" -}}
+{{- $agents := regexFind (print `(?m)^\[agents\][ \t]*(?:#.*)?\n` $lines) $tables -}}
+{{- if $agents -}}
+{{- $new := regexReplaceAll `(?m)^max_concurrent_threads_per_session[ \t]*=.*\n` $agents "" -}}
+{{- $new = regexReplaceAll `\A.*\n` $new (print "${0}" $max) -}}
+{{- $tables = replace $agents $new $tables -}}
 {{- else -}}
-model = "gpt-5.6-sol[1m]"
-{{ $config }}
+{{- $tables = printf "%s[agents]\n%s" $tables $max -}}
 {{- end -}}
+{{ $top }}{{ $tables -}}

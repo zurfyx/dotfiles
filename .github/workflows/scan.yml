@@ -101,6 +101,8 @@ jobs:
           mkdir -p "$RUNNER_TEMP/home" "$RUNNER_TEMP/cfghome"
           HOME="$RUNNER_TEMP/cfghome" "$RUNNER_TEMP/bin/chezmoi" apply --dry-run \
             --source "$PWD" --destination "$RUNNER_TEMP/home" --no-tty
+      - name: apply to a home already in use changes only what is managed
+        run: PATH="$RUNNER_TEMP/bin:$PATH" bash tests/chezmoi.sh
       - name: config template renders to valid TOML
         # .chezmoi.toml.tmpl is only read at init time; `apply` exits 0 even when
         # it renders to invalid TOML.

@@ -54,7 +54,7 @@ The source lives at `~/Code/dotfiles` (set via `sourceDir` in the config templat
 | [`dot_codex/modify_config.toml`](dot_codex/modify_config.toml) | part of `~/.codex/config.toml` | Codex model preference and subagent concurrency, merged into the app-owned config |
 | [`dot_codex/skills/exact_ultracode/`](dot_codex/skills/exact_ultracode) | `~/.codex/skills/ultracode/` | The ultracode agent skill for Codex; `exact_` so a file removed here is removed there too |
 | [`.chezmoiscripts/`](.chezmoiscripts) | not installed | Setup scripts run by `chezmoi apply` |
-| [`tests/`](tests) | not installed | Tests run in CI, such as the statusline's token accounting |
+| [`tests/`](tests) | not installed | Tests run in CI: the statusline's token accounting, and an apply to a home already in use |
 | [`.chezmoi.toml.tmpl`](.chezmoi.toml.tmpl) | `~/.config/chezmoi/chezmoi.toml` | Points chezmoi at this directory and makes everything it writes owner-only |
 
 How chezmoi filenames map: `dot_` becomes a leading `.` on install,
@@ -89,6 +89,7 @@ Both are untracked and machine-local; private and work-specific config lives the
 
 - [gitleaks](https://github.com/gitleaks/gitleaks) runs as a pre-commit hook and in CI, with custom vocabulary rules on top of the defaults.
 - Commit identity is checked against a short allowed list, so a stray work account cannot author here.
+- [`tests/chezmoi.sh`](tests/chezmoi.sh) applies the repo to a made-up home already in use, and checks that only the managed keys change and that private folders stay private.
 - [`tests/statusline.sh`](tests/statusline.sh) runs the statusline against synthetic transcripts in CI, on Linux and on macOS's bash 3.2.
 - The repo contains no secrets, no hostnames, no identity.
 
